@@ -1,0 +1,13 @@
+name: XmasGifts
+version: 1.1.0
+main: ru.xmas.XmasPlugin
+api-version: '1.21'
+description: Новогодний плагин - зимняя карта и подарки
+commands:
+  xmasgift:
+    description: Управление новогодними подарками
+    usage: /xmasgift <spawn|test|clear|list|reload>
+    permission: xmasgifts.admin
+permissions:
+  xmasgifts.admin:
+    default: op

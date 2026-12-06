@@ -1,0 +1,102 @@
+# Мир, в котором всё работает
+world: world
+
+winter:
+  enabled: true
+  # сколько чанков обрабатывать за тик (1-2 достаточно)
+  chunks-per-tick: 1
+  # true = снег идёт всегда; false = обычная смена погоды (ясно / снег / гроза со снегом).
+  # Дождя не будет: весь мир в снежном биоме, поэтому любые осадки - снег.
+  permanent-snowfall: false
+
+gifts:
+  enabled: true
+  interval-minutes: 30
+  per-wave: 15
+  # Область: квадрат со стороной 2*half-size вокруг центра.
+  # half-size 25000 = 50000 x 50000 блоков (от -25000 до +25000)
+  half-size: 25000
+  center-x: 0
+  center-z: 0
+  # писать в чат о новой волне
+  announce: true
+  # писать в чат координаты каждого подарка (для тестов / лёгкого режима)
+  announce-coordinates: false
+  # писать в чат, когда кто-то нашёл подарок
+  announce-found: true
+  # подсветка эпических и легендарных подарков цветом редкости (видно сквозь стены)
+  glow-epic-legendary: true
+  # Кастомная модель из ресурспака для ВСЕХ редкостей. Пусто = встроенная модель.
+  # Для отдельной редкости можно задать item-model внутри неё (см. ниже).
+  item-model: ""
+  item-model-scale: 1.4
+  # дополнительные запрещённые блоки (названия Material)
+  extra-blacklist: []
+
+# Редкости подарков. Порядок важен: сверху вниз от дешёвых к дорогим.
+# weight       - шанс выпадения (относительный вес)
+# blocks       - какие блоки выпадают; rest: true - получает ВСЕ остальные блоки
+# amount-*     - количество блоков (ограничено размером стака)
+# levels-*     - сколько уровней опыта получит игрок (3-10)
+rarities:
+  common:
+    name: "Обычный"
+    weight: 55
+    color1: "#cfd8dc"
+    color2: "#ffffff"
+    rest: true
+    amount-min: 4
+    amount-max: 24
+    levels-min: 3
+    levels-max: 4
+  rare:
+    name: "Редкий"
+    weight: 28
+    color1: "#4dabff"
+    color2: "#bfe6ff"
+    amount-min: 4
+    amount-max: 16
+    levels-min: 4
+    levels-max: 6
+    blocks: [IRON_BLOCK, GOLD_BLOCK, REDSTONE_BLOCK, LAPIS_BLOCK, COPPER_BLOCK, QUARTZ_BLOCK,
+             AMETHYST_BLOCK, SEA_LANTERN, GLOWSTONE, OBSIDIAN, DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE,
+             EMERALD_ORE, DEEPSLATE_EMERALD_ORE, SLIME_BLOCK, HONEY_BLOCK, TNT, PISTON, STICKY_PISTON,
+             OBSERVER, HOPPER, DISPENSER, DROPPER, NOTE_BLOCK, JUKEBOX, SHULKER_BOX, ANVIL]
+  epic:
+    name: "Эпический"
+    weight: 14
+    color1: "#c75bff"
+    color2: "#ff7be5"
+    amount-min: 2
+    amount-max: 8
+    levels-min: 6
+    levels-max: 8
+    blocks: [DIAMOND_BLOCK, EMERALD_BLOCK, ENCHANTING_TABLE, ENDER_CHEST, CRYING_OBSIDIAN, RESPAWN_ANCHOR,
+             LODESTONE, CONDUIT, SCULK_CATALYST, SCULK_SHRIEKER, ANCIENT_DEBRIS, BREWING_STAND,
+             CRAFTER, LECTERN, WITHER_SKELETON_SKULL, SKELETON_SKULL]
+  legendary:
+    name: "Легендарный"
+    weight: 3
+    color1: "#ffd700"
+    color2: "#ff6a00"
+    amount-min: 1
+    amount-max: 3
+    levels-min: 9
+    levels-max: 10
+    blocks: [NETHERITE_BLOCK, BEACON, DRAGON_EGG, HEAVY_CORE, DRAGON_HEAD, CREAKING_HEART]
+
+# Сообщения (формат MiniMessage). Плейсхолдеры: <player> <rarity> <item> <amount> <levels> <left> <count>
+# {c1} {c2} - цвета редкости, {p} - фаза "переливания" (анимируется в action bar)
+messages:
+  wave-chat:
+    - "<gradient:#ff4d4d:#ffd700:#4dff88:#ffd700:#ff4d4d:{p}>━━━━━━━━ 🎄 НОВОГОДНИЕ ПОДАРКИ 🎄 ━━━━━━━━</gradient>"
+    - "<gradient:#ffffff:#9ad7ff:#ffffff:{p}>  На карте появилось подарков: <count>. Найди их и открой правой кнопкой мыши!</gradient>"
+    - "<gradient:#ff4d4d:#ffd700:#4dff88:#ffd700:#ff4d4d:{p}>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</gradient>"
+  wave-actionbar: "<gradient:#ffd700:#ffffff:#ffd700:{p}>🎁 Новогодние подарки уже на карте! 🎁</gradient>"
+  found-chat:
+    - "<gradient:{c1}:{c2}:{c1}:{p}>✦ <player> нашёл(ла) подарок «<rarity>»!</gradient>"
+    - "<gray>   Награда: <white><amount>×</white> <aqua><item></aqua> <dark_gray>•</dark_gray> <green>+<levels> ур.</green></gray>"
+    - "<dark_gray>   Осталось подарков на карте: <left></dark_gray>"
+  found-actionbar: "<gradient:{c1}:{c2}:{c1}:{p}>🎁 Подарок «<rarity>» • +<levels> ур. опыта</gradient>"
+  found-title: "<gradient:{c1}:{c2}:{c1}:{p}><rarity></gradient>"
+  found-subtitle: "<gray><amount>× <aqua><item></aqua></gray>"
